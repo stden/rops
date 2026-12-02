@@ -1,0 +1,151 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: full
+jobs:
+  cargo_fmt:
+    name: Cargo format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Build setup
+        uses: ./.github/actions/build_setup
+      - name: cargo fmt
+        run: cargo fmt --all -- --check
+  taplo_checks:
+    name: Toml validation
+    runs-on: ubuntu-latest
+    container:
+      image: tamasfe/taplo:0.10.0
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: taplo lint
+        run: taplo lint
+      - name: taplo fmt
+        run: taplo fmt --check --diff
+  cargo_test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Build setup
+        uses: ./.github/actions/build_setup
+      - name: Run tests
+        # https://github.com/actions/runner/issues/241, required to make the stdin.isterminal() conditionals work.
+        shell: 'script --quiet --return --command "bash {0}"'
+        run: cargo test --all-features -- --include-ignored --nocapture
+  clippy:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Build setup
+        uses: ./.github/actions/build_setup
+      - name: Run clippy
+        run: cargo clippy --all-features --tests --benches -- -D warnings
+  benchmarks:
+    name: Benchmarks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Build setup
+        uses: ./.github/actions/build_setup
+      - name: Compile benchmarks
+        run: cargo bench --no-run -p rops
+  mdbook_validation:
+    name: mdBook validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: mdBook setup
+        uses: ./.github/actions/book_setup
+      - name: Run mdbook test
+        run: mdbook test
+      - name: Run mdbook build
+        run: mdbook build
+  docs_validation:
+    name: Docs validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Build setup
+        uses: ./.github/actions/build_setup
+      - name: Run cargo doc
+        env:
+          RUSTDOCFLAGS: "-D warnings"
+        # Because CLI binary is also called `rops`:
+        run: cargo doc --no-deps --all-features --workspace --exclude rops-cli
+  spelling:
+    name: Spell checking
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout sources
+      uses: actions/checkout@v7
+    - name: typos
+      uses: crate-ci/typos@master
+  audit:
+    name: Audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: taiki-e/install-action@cargo-deny
+      - name: Vulnerability scanning
+        run: cargo deny check advisories
+  unused:
+    name: Unused
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Build setup
+        uses: ./.github/actions/build_setup
+      - name: Run cargo-udeps
+        uses: aig787/cargo-udeps-action@v1
+        with:
+          args: --all-features
+  lychee_links:
+    name: Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Run lychee
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          fail: true
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Lets codecov-action request a GitHub OIDC token for tokenless upload on the protected default branch.
+      id-token: write
+    steps:
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: Build setup
+        uses: ./.github/actions/build_setup
+      - name: Install cargo-llvm-cov
+        uses: taiki-e/install-action@cargo-llvm-cov
+      - name: Generate code coverage
+        # https://github.com/actions/runner/issues/241, required to make the stdin.isterminal() conditionals work.
+        shell: 'script --quiet --return --command "bash {0}"'
+        run: cargo llvm-cov --all-features --workspace --lcov --output-path lcov.info
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          use_oidc: true
+          files: lcov.info
+          fail_ci_if_error: true

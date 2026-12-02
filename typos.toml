@@ -1,0 +1,9 @@
+[default]
+extend-ignore-identifiers-re = [
+  # Long hex encoded strings
+  "\\b[0-9A-Za-z+/]{60}(=|==)?",
+  "(KMS|kms|Kms)",
+]
+
+[type.rust]
+extend-ignore-identifiers-re = ["Fo"]
