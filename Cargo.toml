@@ -17,7 +17,7 @@ aes-gcm = { version = "0.11" }
 age = "0.13"
 anyhow = "1"
 aws-arn = "0.3"
-aws-sdk-kms = { version = "1.133", default-features = false, features = ["behavior-version-latest", "default-https-client", "rt-tokio"] }
+aws-sdk-kms = { version = "1.134", default-features = false, features = ["behavior-version-latest", "default-https-client", "rt-tokio"] }
 base64 = "0.23"
 clap = { version = "4", features = ["derive"] }
 console = "0.16"
@@ -37,10 +37,10 @@ regex = "1"
 serde = { version = "1", features = ["derive"] }
 serde_regex = "1"
 serde_with = "3"
-# Exact pin: `noyalib-serde-yaml` 0.0.58 depends on `noyalib` `=0.0.58`.
+# Exact pin: `noyalib-serde-yaml` 0.0.64 depends on `noyalib` `=0.0.64`.
 # Default features stay off so number formatting matches that crate.
-noyalib = { version = "=0.0.58", default-features = false, features = ["std", "compat-serde-yaml"] }
-serde_yaml = { package = "noyalib-serde-yaml", version = "=0.0.58" }
+noyalib = { version = "=0.0.64", default-features = false, features = ["std", "compat-serde-yaml"] }
+serde_yaml = { package = "noyalib-serde-yaml", version = "=0.0.64" }
 serde_json = "1"
 serial_test = { version = "4", default-features = false }
 sha2 = "0.11"
