@@ -8,7 +8,8 @@ pub struct AES256GCM;
 
 impl AES256GCM {
     pub fn cipher(data_key: &DataKey) -> AesGcm<Aes256, <Self as Cipher>::NonceSize, <Self as Cipher>::AuthorizationTagSize> {
-        let key = Key::<Aes256Gcm>::try_from(data_key.as_ref()).expect("data key length matches the AES-256 key size");
+        let bytes: &[u8] = data_key.as_ref();
+        let key = Key::<Aes256Gcm>::try_from(bytes).expect("data key length matches the AES-256 key size");
         AesGcm::new(&key)
     }
 }

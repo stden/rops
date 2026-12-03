@@ -21,11 +21,13 @@ jobs:
   taplo_checks:
     name: Toml validation
     runs-on: ubuntu-latest
-    container:
-      image: tamasfe/taplo:0.10.0
     steps:
       - name: Checkout sources
         uses: actions/checkout@v7
+      - name: Install Taplo
+        uses: taiki-e/install-action@v2
+        with:
+          tool: taplo@0.10.0
       - name: taplo lint
         run: taplo lint
       - name: taplo fmt
@@ -109,12 +111,12 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v7
-      - name: Build setup
-        uses: ./.github/actions/build_setup
+      - name: Install nightly Rust
+        uses: dtolnay/rust-toolchain@nightly
+      - name: Install cargo-udeps
+        uses: taiki-e/install-action@cargo-udeps
       - name: Run cargo-udeps
-        uses: aig787/cargo-udeps-action@v1
-        with:
-          args: --all-features
+        run: cargo +nightly udeps --all-features --locked
   lychee_links:
     name: Links
     runs-on: ubuntu-latest

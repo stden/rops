@@ -16,6 +16,8 @@ impl AgeIntegration {
 
 impl Integration for AgeIntegration {
     const NAME: &'static str = "age";
+    // Existing SOPS files use classic age recipients.
+    #[allow(deprecated)]
     type KeyId = age::x25519::Recipient;
     type PrivateKey = age::x25519::Identity;
     type Config = AgeConfig;
@@ -242,6 +244,7 @@ mod error {
 mod key_id {
     use super::*;
 
+    #[allow(deprecated)]
     impl AppendIntegrationKey<AgeIntegration> for age::x25519::Recipient {
         fn append_to_metadata_builder(self, integration_metadata_builder: &mut IntegrationMetadataBuilder) {
             integration_metadata_builder.age_key_ids.push(self)
@@ -249,6 +252,7 @@ mod key_id {
     }
 
     #[cfg(feature = "test-utils")]
+    #[allow(deprecated)]
     mod mock {
         use super::*;
 
@@ -398,6 +402,7 @@ mod tests {
 
     #[test]
     #[serial_test::serial]
+    #[allow(deprecated)]
     fn decrypt_fails_for_a_ciphertext_addressed_to_someone_else() {
         let _env = EnvGuard::set(
             AgeIntegration::private_key_env_var_name(),

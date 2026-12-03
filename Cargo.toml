@@ -14,12 +14,11 @@ version = "0.1.7"
 
 [workspace.dependencies]
 aes-gcm = { version = "0.11" }
-age = "0.12"
+age = "0.13"
 anyhow = "1"
 aws-arn = "0.3"
 aws-sdk-kms = { version = "1.133", default-features = false, features = ["behavior-version-latest", "default-https-client", "rt-tokio"] }
 base64 = "0.23"
-chrono = { version = "0.4", default-features = false, features = ["std", "now", "serde"] }
 clap = { version = "4", features = ["derive"] }
 console = "0.16"
 criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
@@ -31,6 +30,7 @@ hex = "0.4"
 impl-tools = "0.13"
 indexmap = "2"
 indoc = "2"
+jiff = { version = "1", default-features = false, features = ["std", "serde"] }
 pretty_assertions = "1"
 rand = "0.10"
 regex = "1"
