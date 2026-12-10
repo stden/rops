@@ -10,16 +10,7 @@ impl Cli {
         let input_string = Self::get_input_string(explicit_file_path, decrypt_args.in_place)?;
         let decrypted_rops_file_string = decrypt_rops_file(format, &input_string)?;
 
-        match decrypt_args.in_place.unwrap_or_default() {
-            true => {
-                std::fs::write(explicit_file_path.expect(IN_PLACE_PANIC), decrypted_rops_file_string)?;
-            }
-            false => {
-                println!("{decrypted_rops_file_string}");
-            }
-        }
-
-        return Ok(());
+        return Self::write_or_print(decrypt_args.in_place, explicit_file_path, &decrypted_rops_file_string).map_err(Into::into);
 
         fn decrypt_rops_file(format: Format, encrypted_rops_file_str: &str) -> anyhow::Result<String> {
             return match format {

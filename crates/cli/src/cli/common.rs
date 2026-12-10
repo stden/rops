@@ -8,6 +8,22 @@ use clap::ValueEnum;
 
 use crate::*;
 
+#[derive(Debug, PartialEq, Eq)]
+enum OutputDestination<'a> {
+    Stdout,
+    InPlace(&'a Path),
+}
+
+impl<'a> OutputDestination<'a> {
+    fn from_args(file_path: Option<&'a Path>, in_place: Option<bool>) -> Self {
+        if in_place.unwrap_or_default() {
+            Self::InPlace(file_path.expect(IN_PLACE_PANIC))
+        } else {
+            Self::Stdout
+        }
+    }
+}
+
 impl Cli {
     pub fn get_input_string(file_path: Option<&Path>, in_place: Option<bool>) -> anyhow::Result<String> {
         let mut stdin_guard = std::io::stdin().lock();
@@ -55,17 +71,13 @@ impl Cli {
     }
 
     pub fn write_or_print(in_place: Option<bool>, explicit_file_path: Option<&Path>, output_str: &str) -> std::io::Result<()> {
-        match in_place.unwrap_or_default() {
-            true => {
-                // TODO: improve error message
-                std::fs::write(explicit_file_path.expect(IN_PLACE_PANIC), output_str)?;
-            }
-            false => {
+        match OutputDestination::from_args(explicit_file_path, in_place) {
+            OutputDestination::InPlace(path) => std::fs::write(path, output_str),
+            OutputDestination::Stdout => {
                 println!("{output_str}");
+                Ok(())
             }
         }
-
-        Ok(())
     }
 }
 
@@ -105,6 +117,17 @@ mod tests {
     fn honors_an_explicit_format() {
         assert_eq!(Format::Json, Cli::get_format(None, Some(Format::Json)).unwrap());
         assert_eq!(Format::Toml, Cli::get_format(None, Some(Format::Toml)).unwrap());
+    }
+
+    #[test]
+    fn output_destination_uses_file_only_for_in_place_writes() {
+        let path = Path::new("test.yaml");
+        assert_eq!(
+            OutputDestination::from_args(Some(path), Some(true)),
+            OutputDestination::InPlace(path)
+        );
+        assert_eq!(OutputDestination::from_args(Some(path), Some(false)), OutputDestination::Stdout);
+        assert_eq!(OutputDestination::from_args(None, None), OutputDestination::Stdout);
     }
 
     #[test]
