@@ -629,9 +629,9 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
 
 [[package]]
 name = "cc"
-version = "1.13.0"
+version = "1.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "53b4e5299ae8fd0d9e848f3efafd5b4feed729b8c731df9d62375cb1efdc3f4e"
+checksum = "e2c83b047f9bcb5587644e37662f4d130495e397921920a78a9f7508bb9f9fc9"
 dependencies = [
  "find-msvc-tools",
  "jobserver",
@@ -876,7 +876,7 @@ dependencies = [
  "serde",
  "serde_json",
  "tinytemplate",
- "walkdir",
+ "walkdir 2.5.1",
 ]
 
 [[package]]
@@ -1209,9 +1209,9 @@ dependencies = [
 
 [[package]]
 name = "find-msvc-tools"
-version = "0.1.17"
+version = "0.1.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f35b0b9b788e7109a8eb0607f5c8a13495edee3ef8e246f60f0664a7cd25b277"
+checksum = "4bdf85a5bc8b49a7a104626cda0d7687a65acf630529b5486b88f92a0d1160c1"
 
 [[package]]
 name = "fluent"
@@ -1658,7 +1658,7 @@ dependencies = [
  "rust-embed",
  "thiserror 1.0.69",
  "unic-langid",
- "walkdir",
+ "walkdir 2.5.1",
 ]
 
 [[package]]
@@ -2145,9 +2145,9 @@ dependencies = [
 
 [[package]]
 name = "mio"
-version = "1.2.5"
+version = "1.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a"
+checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
 dependencies = [
  "libc",
  "wasi",
@@ -2205,9 +2205,9 @@ dependencies = [
 
 [[package]]
 name = "noyalib"
-version = "0.0.64"
+version = "0.0.65"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3cf2ffa70c599216d9382e0d5c6be46e487ca311ad32d330b7e331246eea0ae"
+checksum = "eed30659ad0dfec75af515cee2927caf08038ba330d5a39ca89de64e57453a39"
 dependencies = [
  "hashbrown 0.17.2",
  "indexmap 2.14.2",
@@ -2219,9 +2219,9 @@ dependencies = [
 
 [[package]]
 name = "noyalib-serde-yaml"
-version = "0.0.64"
+version = "0.0.65"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f70a9efd5af821a1d100225ca9b3418f2c72cb0c0ee933f67f3ef51d8e66b118"
+checksum = "382fbe6a50b26d87c0a27d2addacff68e90a280ccab545b8c1906a1ba34cebed"
 dependencies = [
  "noyalib",
 ]
@@ -2699,7 +2699,7 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
  "toml 1.2.3+spec-1.1.0",
- "walkdir",
+ "walkdir 3.1.0",
  "zeroize",
 ]
 
@@ -2734,7 +2734,7 @@ checksum = "e98f580cf7a2863aeb6827800283f52cbe6fb3f3bb7c1843783f903c16dcb8ad"
 dependencies = [
  "rust-embed-impl",
  "rust-embed-utils",
- "walkdir",
+ "walkdir 2.5.1",
 ]
 
 [[package]]
@@ -2748,7 +2748,7 @@ dependencies = [
  "quote",
  "rust-embed-utils",
  "syn 2.0.119",
- "walkdir",
+ "walkdir 2.5.1",
 ]
 
 [[package]]
@@ -2758,7 +2758,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "915e33dccbe7deb2b8a342dc4c517503fe85e0230ddbae40a4fb0220493dad9b"
 dependencies = [
  "sha2",
- "walkdir",
+ "walkdir 2.5.1",
 ]
 
 [[package]]
@@ -3156,9 +3156,9 @@ checksum = "e8e2fb0f499abb4d162f2bedad68f5ef91a1682b5a03596ddb67efd37768d100"
 
 [[package]]
 name = "socket2"
-version = "0.6.5"
+version = "0.6.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
+checksum = "72eb374a00caee87801f0a1743c2bd95da0118975f115310ed9a40e5c269f589"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
@@ -3676,6 +3676,18 @@ checksum = "b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403"
 dependencies = [
  "same-file",
  "winapi-util",
+]
+
+[[package]]
+name = "walkdir"
+version = "3.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "6897e18abc193f58aec41069822e567ed64bd0a906f9fcf8165cc6e64c0f4ed7"
+dependencies = [
+ "cc",
+ "libc",
+ "same-file",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
