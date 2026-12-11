@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - YAML parsing now uses `noyalib-serde-yaml` under the `serde_yaml` name, which removes the unmaintained `unsafe-libyaml` dependency (RUSTSEC-2024-0449).
 
+### Fixed
+
+- Update dependencies which in turn patch RUSTSEC-2026-0662 (`p521` 0.14.0 → 0.14.1, pulled in by `hpke`/`age`).
+
 ## [0.1.7] - 2026-02-14
 
 ### Fixed
