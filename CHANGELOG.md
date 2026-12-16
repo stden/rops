@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Update dependencies which in turn patch RUSTSEC-2026-0662 (`p521` 0.14.0 → 0.14.1, pulled in by `hpke`/`age`).
+- CI `cargo fmt` and `cargo clippy` jobs failed because the setup action installed a different toolchain than the `rust-toolchain.toml` pin; the setup now installs the pinned `1.100.1` with `rustfmt` and `clippy`.
 
 ## [0.1.7] - 2026-02-14
 
