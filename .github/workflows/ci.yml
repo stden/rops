@@ -93,10 +93,10 @@ jobs:
     name: Spell checking
     runs-on: ubuntu-latest
     steps:
-    - name: Checkout sources
-      uses: actions/checkout@v7
-    - name: typos
-      uses: crate-ci/typos@master
+      - name: Checkout sources
+        uses: actions/checkout@v7
+      - name: typos
+        uses: crate-ci/typos@master
   audit:
     name: Audit
     runs-on: ubuntu-latest

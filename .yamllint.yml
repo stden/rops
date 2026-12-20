@@ -1,0 +1,10 @@
+extends: default
+
+ignore: |
+  crates/lib/tests/sops_references/
+
+rules:
+  line-length: disable
+  document-start: disable
+  truthy:
+    check-keys: false

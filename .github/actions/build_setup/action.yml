@@ -3,13 +3,13 @@ description: Install build dependencies and levarage caching.
 runs:
   using: composite
   steps:
-  - name: Leverage caching
-    uses: Swatinem/rust-cache@v2
-    with:
-      key: x86_64-unknown-linux-gnu
-  - name: Install toolchain - pinned 1.100.1
-    uses: dtolnay/rust-toolchain@stable
-    with:
-      # Must match rust-toolchain.toml: rustup uses that pin, so the components must live on it.
-      toolchain: 1.100.1
-      components: rustfmt, clippy, rust-docs
+    - name: Leverage caching
+      uses: Swatinem/rust-cache@v2
+      with:
+        key: x86_64-unknown-linux-gnu
+    - name: Install toolchain - pinned 1.100.1
+      uses: dtolnay/rust-toolchain@stable
+      with:
+        # Must match rust-toolchain.toml: rustup uses that pin, so the components must live on it.
+        toolchain: 1.100.1
+        components: rustfmt, clippy, rust-docs
