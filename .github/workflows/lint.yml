@@ -33,9 +33,11 @@ jobs:
     steps:
       - name: Checkout sources
         uses: actions/checkout@v7
+      # taiki-e/install-action has no actionlint manifest, so its cargo-binstall
+      # fallback fails before linting. Go is preinstalled on the runner image.
       - name: Install actionlint
-        uses: taiki-e/install-action@v2
-        with:
-          tool: actionlint
+        run: |
+          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Run actionlint
         run: actionlint
